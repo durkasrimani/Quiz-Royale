@@ -1,0 +1,6 @@
+{
+  "name": "QuizMaster – Online Quiz Application",
+  "description": "A modern online quiz dashboard with Java, Python, and General Knowledge assessments, a 10-minute countdown timer, and detailed score results.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

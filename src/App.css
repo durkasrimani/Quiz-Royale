@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+:root {
+  --royale-pink: #f7a8c8;
+  --royale-hot-pink: #ec4899;
+  --royale-deep-rose: #c02675;
+  --royale-plum: #32152f;
+  --royale-plum-soft: #471e42;
+  --royale-blush: #fff0f5;
+  --royale-white: #ffffff;
+  --royale-gold: #e8c47b;
+  --royale-gold-deep: #c99b42;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--royale-blush);
+  color: var(--royale-plum);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-sans-luxury {
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.font-tabular {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Rich Pink Luxury Canvas Background across all screens */
+.royale-canvas {
+  position: relative;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(247, 168, 200, 0.55) 0%, transparent 42%),
+    radial-gradient(circle at 92% 18%, rgba(236, 72, 153, 0.22) 0%, transparent 38%),
+    radial-gradient(circle at 82% 85%, rgba(232, 196, 123, 0.24) 0%, transparent 40%),
+    radial-gradient(circle at 18% 82%, rgba(192, 38, 117, 0.14) 0%, transparent 42%),
+    linear-gradient(155deg, #fff0f5 0%, #fde2ee 48%, #f9d5e6 100%);
+}
+
+/* Glassmorphism & Gradient-Bordered Luxury Cards */
+.royale-glass-card {
+  position: relative;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 240, 245, 0.85) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(236, 72, 153, 0.22);
+  border-radius: 24px;
+  box-shadow:
+    0 20px 50px -16px rgba(192, 38, 117, 0.18),
+    0 4px 18px -4px rgba(50, 21, 47, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.royale-plum-panel {
+  background: linear-gradient(145deg, #32152f 0%, #4a1c44 58%, #3a1434 100%);
+  color: var(--royale-white);
+  border: 1px solid rgba(232, 196, 123, 0.35);
+  box-shadow:
+    0 24px 55px -16px rgba(50, 21, 47, 0.5),
+    0 0 30px -10px rgba(236, 72, 153, 0.3);
+}
+
+/* Buttons */
+.royale-btn-pink {
+  background: linear-gradient(135deg, #ec4899 0%, #c02675 100%);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow:
+    0 12px 28px -8px rgba(236, 72, 153, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms ease;
+}
+
+.royale-btn-pink:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 34px -8px rgba(192, 38, 117, 0.65),
+    0 0 22px rgba(247, 168, 200, 0.55);
+  filter: brightness(1.04);
+}
+
+.royale-btn-pink:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.royale-btn-pink:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.royale-btn-plum {
+  background: linear-gradient(135deg, #32152f 0%, #521f4c 100%);
+  color: #ffffff;
+  border: 1px solid rgba(232, 196, 123, 0.45);
+  box-shadow: 0 10px 24px -8px rgba(50, 21, 47, 0.45);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.royale-btn-plum:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #e8c47b;
+  box-shadow: 0 14px 30px -8px rgba(50, 21, 47, 0.6);
+}
+
+.royale-btn-soft {
+  background-color: rgba(255, 255, 255, 0.85);
+  color: var(--royale-plum);
+  border: 1px solid rgba(192, 38, 117, 0.25);
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.royale-btn-soft:hover:not(:disabled) {
+  background-color: #fff0f5;
+  border-color: var(--royale-hot-pink);
+  transform: translateY(-1px);
+}
+
+.royale-btn-soft:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Category Card Themes */
+.royale-category-card {
+  position: relative;
+  border-radius: 24px;
+  padding: 1.5px;
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.royale-category-card:hover {
+  transform: translateY(-6px);
+}
+
+.royale-cat-pink-plum {
+  background: linear-gradient(145deg, #ec4899 0%, #c02675 45%, #32152f 100%);
+  box-shadow: 0 20px 44px -16px rgba(192, 38, 117, 0.45);
+}
+
+.royale-cat-pink-plum:hover {
+  box-shadow: 0 26px 56px -14px rgba(192, 38, 117, 0.6);
+}
+
+.royale-cat-pink-purple {
+  background: linear-gradient(145deg, #f7a8c8 0%, #ec4899 48%, #7e22ce 100%);
+  box-shadow: 0 20px 44px -16px rgba(126, 34, 206, 0.38);
+}
+
+.royale-cat-pink-purple:hover {
+  box-shadow: 0 26px 56px -14px rgba(236, 72, 153, 0.55);
+}
+
+.royale-cat-pink-gold {
+  background: linear-gradient(145deg, #ec4899 0%, #f7a8c8 50%, #e8c47b 100%);
+  box-shadow: 0 20px 44px -16px rgba(232, 196, 123, 0.55);
+}
+
+.royale-cat-pink-gold:hover {
+  box-shadow: 0 26px 56px -14px rgba(236, 72, 153, 0.5);
+}
+
+/* Answer Option States (Requirement 4) */
+.royale-option {
+  background: #fff0f5;
+  color: #32152f;
+  border: 1.5px solid rgba(236, 72, 153, 0.24);
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    background 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+}
+
+.royale-option:hover:not(.royale-option-selected) {
+  background: linear-gradient(135deg, #ffe0ee 0%, #f7a8c8 100%);
+  border-color: #ec4899;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -10px rgba(236, 72, 153, 0.38);
+}
+
+.royale-option-selected {
+  background: linear-gradient(135deg, #ec4899 0%, #c02675 100%);
+  color: #ffffff;
+  border: 1.5px solid #e8c47b;
+  box-shadow:
+    0 14px 30px -10px rgba(236, 72, 153, 0.6),
+    0 0 0 3px rgba(236, 72, 153, 0.22);
+}
+
+/* Progress Bar */
+.royale-progress-track {
+  background-color: rgba(247, 168, 200, 0.32);
+  border: 1px solid rgba(236, 72, 153, 0.2);
+  border-radius: 9999px;
+  height: 10px;
+  overflow: hidden;
+}
+
+.royale-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f7a8c8 0%, #ec4899 55%, #e8c47b 100%);
+  border-radius: 9999px;
+  box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
+  transition: width 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle Decorative Floating Orbs */
+@keyframes royaleFloatSlow {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.royale-float-slow {
+  animation: royaleFloatSlow 7s ease-in-out infinite;
+}
+
+.royale-fade-in {
+  animation: royaleFadeIn 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes royaleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Circular Score Ring Animation */
+.royale-score-ring {
+  transition: stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #c02675;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .royale-float-slow,
+  .royale-fade-in,
+  .royale-score-ring,
+  .royale-progress-fill,
+  .royale-category-card,
+  .royale-option,
+  .royale-btn-pink,
+  .royale-btn-plum {
+    animation: none;
+    transition: none;
+    transform: none;
+  }
+}
